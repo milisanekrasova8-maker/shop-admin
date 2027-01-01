@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Admin — Панель управления</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <section id="loginScreen" class="login-screen">
+        <div class="login-card">
+            <div class="brand-logo">S</div>
+            <h1>Shop Admin</h1>
+            <p>Войдите в панель управления</p>
+
+            <form id="loginForm">
+                <label>Логин</label>
+                <input type="text" id="username" placeholder="Введите логин" required>
+
+                <label>Пароль</label>
+                <input type="password" id="password" placeholder="Введите пароль" required>
+
+                <button type="submit" class="primary-btn">Войти</button>
+                <p id="loginError" class="error-message"></p>
+            </form>
+        </div>
+    </section>
+
+    <section id="adminScreen" class="admin-screen hidden">
+
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-logo small-logo">S</div>
+                <span>Shop Admin</span>
+            </div>
+
+            <p class="menu-caption">МЕНЮ</p>
+
+            <button class="nav-btn active" data-page="dashboard">
+                <span>▦</span> Главная
+            </button>
+
+            <button class="nav-btn" data-page="products">
+                <span>▣</span> Товары
+            </button>
+
+            <button class="nav-btn" data-page="categories">
+                <span>▤</span> Категории
+            </button>
+
+            <div class="sidebar-bottom">
+                <div class="user-info">
+                    <div class="avatar">A</div>
+                    <div>
+                        <strong id="adminName">admin</strong>
+                        <small>Администратор</small>
+                    </div>
+                </div>
+                <button id="logoutBtn" class="logout-btn">Выйти ↗</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h2 id="pageTitle">Главная</h2>
+                    <p>Управление интернет-магазином</p>
+                </div>
+                <div class="topbar-date" id="currentDate"></div>
+            </header>
+
+            <section id="dashboardPage" class="page">
+                <div class="welcome-block">
+                    <div>
+                        <h1>Добро пожаловать! 👋</h1>
+                        <p>Вот что происходит в вашем магазине.</p>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span>Всего товаров</span>
+                        <strong id="totalProducts">0</strong>
+                        <small>В каталоге</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Категории</span>
+                        <strong id="totalCategories">0</strong>
+                        <small>Разделы магазина</small>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <h3>Последние товары</h3>
+                        <button class="text-btn" data-page="products">Все товары →</button>
+                    </div>
+                    <div id="recentProducts" class="recent-list"></div>
+                </div>
+            </section>
+
+            <section id="productsPage" class="page hidden">
+                <div class="section-heading">
+                    <div>
+                        <h1>Товары</h1>
+                        <p>Управляйте товарами вашего магазина</p>
+                    </div>
+                    <button id="addProductBtn" class="primary-btn">+ Добавить товар</button>
+                </div>
+
+                <div class="filter-panel">
+                    <input id="productSearch" type="search" placeholder="Поиск по названию...">
+                    <select id="categoryFilter">
+                        <option value="">Все категории</option>
+                    </select>
+                    <input id="priceFrom" type="number" min="0" placeholder="Цена от">
+                    <input id="priceTo" type="number" min="0" placeholder="Цена до">
+                    <button id="resetFilters" class="secondary-btn">Сбросить</button>
+                </div>
+
+                <div class="panel table-panel">
+                    <div class="table-scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Товар</th>
+                                    <th>Категория</th>
+                                    <th>Цена</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productsTable"></tbody>
+                        </table>
+                    </div>
+                    <p id="productsEmpty" class="empty-message hidden">Товары не найдены.</p>
+                </div>
+            </section>
+
+            <section id="categoriesPage" class="page hidden">
+                <div class="section-heading">
+                    <div>
+                        <h1>Категории</h1>
+                        <p>Разделы каталога товаров</p>
+                    </div>
+                    <button id="addCategoryBtn" class="primary-btn">+ Добавить категорию</button>
+                </div>
+
+                <div id="categoriesGrid" class="categories-grid"></div>
+                <p id="categoriesEmpty" class="empty-message hidden">Категорий пока нет.</p>
+            </section>
+
+        </main>
+    </section>
+
+    <div id="modal" class="modal hidden">
+        <div class="modal-card">
+            <div class="modal-heading">
+                <h2 id="modalTitle">Добавить</h2>
+                <button id="closeModal" class="close-btn">×</button>
+            </div>
+
+            <form id="itemForm">
+                <div id="formFields"></div>
+                <p id="formError" class="error-message"></p>
+                <div class="modal-actions">
+                    <button type="button" id="cancelModal" class="secondary-btn">Отмена</button>
+                    <button type="submit" class="primary-btn">Сохранить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
